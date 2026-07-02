@@ -1,0 +1,41 @@
+chroma_base_dir: "chroma_store"
+
+supported_extensions:
+  - ".pdf"
+  - ".docx"
+
+# chunk_size / chunk_overlap tiers by total_chars
+chunk_tiers:
+  - max_chars: 5000
+    chunk_size: 500
+    chunk_overlap: 50
+  - max_chars: 20000
+    chunk_size: 800
+    chunk_overlap: 150
+  - max_chars: 50000
+    chunk_size: 1000
+    chunk_overlap: 200
+  - max_chars: 100000
+    chunk_size: 1200
+    chunk_overlap: 250
+  - max_chars: null   # anything above previous tier
+    chunk_size: 1500
+    chunk_overlap: 300
+
+# k / fetch_k tiers by chunk count
+retriever_tiers:
+  - max_chunks: 20
+    k: 4
+    fetch_k: 10
+  - max_chunks: 50
+    k: 4
+    fetch_k: 20
+  - max_chunks: 100
+    k: 5
+    fetch_k: 25
+  - max_chunks: 200
+    k: 6
+    fetch_k: 30
+  - max_chunks: null
+    k: 8
+    fetch_k: 40

@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+chroma_store/
+logs/*.log
+.venv/
+.pytest_cache/
+chunking_comparison_report.json
+.DS_Store
+Thumbs.db
+test_manual.py
